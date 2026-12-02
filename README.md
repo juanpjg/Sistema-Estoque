@@ -33,16 +33,3 @@ Abra o projeto em um emulador Android, simulador iOS ou dispositivo com uma vers
 - `src/controllers/`, `src/models/` e `src/global/` reúnem regras de formulário, modelos, formatação e estilos compartilhados.
 
 Use `npm run typecheck` para verificar a tipagem TypeScript.
-
-## Evidências
-
-Capturas da versão web do Expo em viewport móvel. No fluxo abaixo, uma saída de 6 unidades reduz o saldo do Mouse sem fio de 8 para 2 e ativa o alerta de estoque baixo.
-
-| Etapa | Captura |
-| --- | --- |
-| Login | [01_login.png](evidencias/01_login.png) |
-| Confirmação de cadastro | [02_cadastro.png](evidencias/02_cadastro.png) |
-| Estoque antes da saída | [03_estoque.png](evidencias/03_estoque.png) |
-| Busca e lista suspensa | [04_saida_busca_seletor.png](evidencias/04_saida_busca_seletor.png) |
-| Confirmação de saída | [05_saida_registrada.png](evidencias/05_saida_registrada.png) |
-| Estoque atualizado | [06_estoque_atualizado.png](evidencias/06_estoque_atualizado.png) |
