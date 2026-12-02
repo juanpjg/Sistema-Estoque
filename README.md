@@ -1,56 +1,48 @@
-# Welcome to your Expo app 👋
+# EstoqueTela
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicativo de gestão de estoque desenvolvido para o trabalho final de Programação para Ambientes Móveis. O login é simulado e os dados ficam em memória durante a execução do app.
 
-## Get started
+## Como executar
 
-1. Install dependencies
+Com o Node.js LTS instalado, execute na pasta do projeto:
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci
+npm start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Abra o projeto em um emulador Android, simulador iOS ou dispositivo com uma versão do Expo Go compatível com o SDK 57. Para rodar no navegador, use `npm run web`.
 
-### Other setup steps
+| Credencial | Valor |
+| --- | --- |
+| E-mail | `admin@estoque.com` |
+| Senha | `estoque123` |
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## Fluxo do aplicativo
 
-## Learn more
+1. Entre com as credenciais acima.
+2. Na aba **Cadastro**, informe o nome, o preço e a quantidade inicial. O preço aceita vírgula ou ponto decimal. O estoque começa vazio e aceita cadastro com saldo inicial zero.
+3. Na aba **Estoque**, confira o saldo e os alertas. Produtos com até cinco unidades recebem alerta de estoque baixo. Saldo zero aparece como **Sem estoque**.
+4. Na aba **Saída**, busque pelo nome, escolha o produto na lista e informe uma quantidade inteira positiva. A baixa atualiza o saldo e bloqueia retiradas acima da quantidade disponível.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Organização do código
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- `src/routes/` reúne o Stack de autenticação e o Bottom Tab do React Navigation.
+- `src/pages/` e `src/components/` mantêm as telas e os componentes reutilizáveis, cada um com seu `styles.ts`.
+- `src/context/` mantém a autenticação e o estoque compartilhado com Context API e `useState`.
+- `src/controllers/`, `src/models/` e `src/global/` reúnem regras de formulário, modelos, formatação e estilos compartilhados.
 
-## Join the community
+Use `npm run typecheck` para verificar a tipagem TypeScript.
 
-Join our community of developers creating universal apps.
+## Evidências
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Capturas da versão web do Expo em viewport móvel. No fluxo abaixo, uma saída de 6 unidades reduz o saldo do Mouse sem fio de 8 para 2 e ativa o alerta de estoque baixo.
+
+| Etapa | Captura |
+| --- | --- |
+| Login | [01_login.png](evidencias/01_login.png) |
+| Confirmação de cadastro | [02_cadastro.png](evidencias/02_cadastro.png) |
+| Estoque antes da saída | [03_estoque.png](evidencias/03_estoque.png) |
+| Busca e lista suspensa | [04_saida_busca_seletor.png](evidencias/04_saida_busca_seletor.png) |
+| Confirmação de saída | [05_saida_registrada.png](evidencias/05_saida_registrada.png) |
+| Estoque atualizado | [06_estoque_atualizado.png](evidencias/06_estoque_atualizado.png) |
